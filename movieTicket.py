@@ -1,33 +1,57 @@
-try:
-    # Accept customer name
-    name = input("Enter customer name: ")
-    if name.isdigit():
-            raise ValueError("Enter the alphabets only")
-    if name.strip() == "":
-        raise ValueError("Customer name not empty.")
-        
-    #accept number of tickets
-    tickets = int(input("Enter number of tickets: "))
-    if tickets <= 0:
-        raise ValueError("Number of tickets must greater than 0.")
-        
-    #accept the ticket price
-    price = float(input("Enter ticket price: "))
-    if price <= 0:
-        raise ValueError("Ticket price must greater than 0.")
 
-    # Calculate total cost
-    total = tickets * price
+class MovieTicketBooking:
 
-    # Display booking details
-    print("\n_Movie Ticket Booking_")
-    print("Customer Name:", name)
-    print("Number of Tickets:", tickets)
-    print("Ticket Price: ", price)
-    print("Total Cost: ", total)
+    def __init__(self):
+        self.name = ""
+        self.tickets = 0
+        self.price = 0.0
+        self.total = 0.0
 
-except ValueError as e:
-    print("Error:", e)
+    def accept_name(self):
+        self.name = input("Enter customer name: ")
 
-except Exception:
-    print("Invalid input type.")
+        if self.name.isdigit():
+            raise ValueError("Enter alphabets only.")
+
+        if self.name.strip() == "":
+            raise ValueError("Customer name cannot be empty.")
+
+    def accept_tickets(self):
+        self.tickets = int(input("Enter number of tickets: "))
+
+        if self.tickets <= 0:
+            raise ValueError("Number of tickets must be greater than 0.")
+
+    def accept_price(self):
+        self.price = float(input("Enter ticket price: "))
+
+        if self.price <= 0:
+            raise ValueError("Ticket price must be greater than 0.")
+
+    def calculate_total(self):
+        self.total = self.tickets * self.price
+
+    def display_details(self):
+        print("\n--- Movie Ticket Booking ---")
+        print("Customer Name:", self.name)
+        print("Number of Tickets:", self.tickets)
+        print("Ticket Price:", self.price)
+        print("Total Cost:", self.total)
+
+    def book_ticket(self):
+        try:
+            self.accept_name()
+            self.accept_tickets()
+            self.accept_price()
+            self.calculate_total()
+            self.display_details()
+
+        except ValueError as e:
+            print("Error:", e)
+
+        except Exception:
+            print("Invalid input type.")
+
+
+booking = MovieTicketBooking()
+booking.book_ticket()
